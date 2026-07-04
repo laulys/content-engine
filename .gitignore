@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment — never commit secrets
+.env
+.env.local
+.env.*.local
+
+# Vercel local state
+.vercel/
+
+# OS / editor noise
+.DS_Store
+*.log
+.vercel
+.env*

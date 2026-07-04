@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Content Engine — AI content-strategy generator</title>
+  <meta name="description" content="A full content strategy. From one brief. In one minute. Content pillars, tone of voice and a weekly calendar." />
+  <meta name="theme-color" content="#101410" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+
+  <!-- ============ STATUS BAR ============ -->
+  <header class="status-bar">
+    <p class="brand"><span class="brand-name">contentengine</span> <span class="brand-version">v1.0</span></p>
+    <div class="lang-toggle" role="group" aria-label="Interface language / Idioma de la interfaz">
+      <button type="button" class="lang-button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" class="lang-button" data-lang="es" aria-pressed="false">ES</button>
+    </div>
+    <p class="brand-meta" data-i18n="brandMeta">built by Laura Lys</p>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <h1 class="hero-title">
+        <span class="hero-line"><span class="hero-line-inner" data-i18n="heroLine1">A full content strategy.</span></span>
+        <span class="hero-line"><span class="hero-line-inner" data-i18n-html="heroLine2">From one brief. <em>In one minute.</em></span></span>
+      </h1>
+
+      <!-- Rotating unit stamp: pure decoration, hidden from AT -->
+      <div class="stamp" aria-hidden="true">
+        <svg viewBox="0 0 120 120" class="stamp-ring">
+          <defs>
+            <path id="stamp-circle" d="M 60,60 m -46,0 a 46,46 0 1,1 92,0 a 46,46 0 1,1 -92,0" />
+          </defs>
+          <!-- Two half-arcs so the text distributes evenly and never overlaps:
+               brand along the top arc, unit number along the bottom arc. -->
+          <text class="stamp-text">
+            <textPath href="#stamp-circle" startOffset="0" textLength="144" lengthAdjust="spacing">&#183; CONTENT ENGINE</textPath>
+            <textPath href="#stamp-circle" startOffset="144.5" textLength="144" lengthAdjust="spacing">&#183; UNIT 001</textPath>
+          </text>
+        </svg>
+        <span class="stamp-core">&#x23FB;</span>
+      </div>
+
+      <p class="hero-sub rise" data-i18n="heroSub">Describe the brand. The engine returns content pillars, a tone-of-voice guide and a ready-to-use weekly calendar.</p>
+    </section>
+
+    <!-- Machine spec marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span data-i18n="marquee">PILLARS &times;4 &nbsp;&#183;&nbsp; TONE OF VOICE &nbsp;&#183;&nbsp; 7-DAY CALENDAR &nbsp;&#183;&nbsp; EN / ES / PT &nbsp;&#183;&nbsp; </span>
+        <span data-i18n="marquee">PILLARS &times;4 &nbsp;&#183;&nbsp; TONE OF VOICE &nbsp;&#183;&nbsp; 7-DAY CALENDAR &nbsp;&#183;&nbsp; EN / ES / PT &nbsp;&#183;&nbsp; </span>
+      </div>
+    </div>
+
+    <!-- ============ INPUT PANEL ============ -->
+    <section class="machine input-panel rise" aria-labelledby="input-panel-label">
+      <h2 class="plate" id="input-panel-label" data-i18n="plateInput">Input panel</h2>
+
+      <form id="brief-form" novalidate>
+        <div class="field-grid">
+          <div class="field">
+            <label for="brand"><span data-i18n="labelBrand">Brand name</span> <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="brand" name="brand" required autocomplete="organization" maxlength="100" placeholder="e.g. Rooted Ceramics" data-i18n-placeholder="phBrand" />
+          </div>
+
+          <div class="field">
+            <label for="sector"><span data-i18n="labelSector">Product/sector</span> <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="sector" name="sector" required maxlength="200" placeholder="e.g. handmade tableware, direct to consumer" data-i18n-placeholder="phSector" />
+          </div>
+
+          <div class="field field-wide">
+            <label for="audience"><span data-i18n="labelAudience">Target audience</span> <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="audience" name="audience" required maxlength="300" placeholder="e.g. design-conscious home cooks, 28–45, urban" data-i18n-placeholder="phAudience" />
+          </div>
+
+          <div class="field">
+            <label for="objective" data-i18n="labelObjective">Main objective</label>
+            <select id="objective" name="objective">
+              <option value="awareness" data-i18n="objAwareness">Brand awareness</option>
+              <option value="community" data-i18n="objCommunity">Community growth</option>
+              <option value="leads" data-i18n="objLeads">Lead generation</option>
+              <option value="sales" data-i18n="objSales">Direct sales</option>
+              <option value="launch" data-i18n="objLaunch">Launch a new product</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="tone" data-i18n="labelTone">Desired tone</label>
+            <select id="tone" name="tone">
+              <option value="warm" data-i18n="toneWarm">Warm &amp; close</option>
+              <option value="expert" data-i18n="toneExpert">Expert &amp; trustworthy</option>
+              <option value="bold" data-i18n="toneBold">Bold &amp; playful</option>
+              <option value="premium" data-i18n="tonePremium">Premium &amp; minimal</option>
+              <option value="inspiring" data-i18n="toneInspiring">Inspiring &amp; aspirational</option>
+            </select>
+          </div>
+
+          <fieldset class="field field-wide channels">
+            <legend><span data-i18n="labelChannels">Channels</span> <span class="req" aria-hidden="true">*</span></legend>
+            <div class="channel-grid" id="channel-grid">
+              <label class="switch"><input type="checkbox" name="channels" value="Instagram" /><span class="switch-face">Instagram</span></label>
+              <label class="switch"><input type="checkbox" name="channels" value="TikTok" /><span class="switch-face">TikTok</span></label>
+              <label class="switch"><input type="checkbox" name="channels" value="LinkedIn" /><span class="switch-face">LinkedIn</span></label>
+              <label class="switch"><input type="checkbox" name="channels" value="Blog/SEO" /><span class="switch-face">Blog/SEO</span></label>
+              <label class="switch"><input type="checkbox" name="channels" value="Newsletter" /><span class="switch-face">Newsletter</span></label>
+              <label class="switch"><input type="checkbox" name="channels" value="YouTube" /><span class="switch-face">YouTube</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field field-wide">
+            <label for="notes"><span data-i18n="labelNotes">Notes</span> <span class="optional" data-i18n="labelOptional">(optional)</span></label>
+            <textarea id="notes" name="notes" rows="2" maxlength="500" placeholder="Anything the engine should know: launches, taboos, competitors…" data-i18n-placeholder="phNotes"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="language" data-i18n="labelLanguage">Output language</label>
+            <select id="language" name="language">
+              <option value="en">English</option>
+              <option value="es">Español</option>
+              <option value="pt">Português</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Control deck: dial gauge + run control on the dark band -->
+        <div class="control-deck">
+          <div class="gauge" role="img" aria-live="polite" id="gauge">
+            <svg viewBox="0 0 100 62" class="dial" aria-hidden="true">
+              <path class="dial-track" d="M 10 55 A 40 40 0 0 1 90 55" />
+              <path class="dial-fill" id="dial-fill" d="M 10 55 A 40 40 0 0 1 90 55" />
+              <g class="dial-ticks">
+                <line class="dial-tick" id="tick-0" x1="10" y1="55" x2="16" y2="55" />
+                <line class="dial-tick" id="tick-1" x1="21.7" y1="26.7" x2="26" y2="31" />
+                <line class="dial-tick" id="tick-2" x1="50" y1="15" x2="50" y2="21" />
+                <line class="dial-tick" id="tick-3" x1="78.3" y1="26.7" x2="74" y2="31" />
+                <line class="dial-tick" id="tick-4" x1="90" y1="55" x2="84" y2="55" />
+              </g>
+              <g class="needle-group" id="needle-group">
+                <line class="dial-needle" x1="50" y1="55" x2="50" y2="22" />
+              </g>
+              <circle class="dial-hub" cx="50" cy="55" r="3.5" />
+            </svg>
+            <p class="gauge-caption"><span class="gauge-label" data-i18n="gaugeLabel">Brief</span> <span class="gauge-readout" id="gauge-readout">0/4</span></p>
+          </div>
+
+          <button type="submit" class="run-button" id="run-button" disabled>
+            <span class="run-symbol" aria-hidden="true">&#x23FB;</span> <span data-i18n="runButton">RUN ENGINE</span>
+          </button>
+        </div>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <!-- ============ PROCESS MONITOR ============ -->
+    <section class="machine sequence-panel" id="sequence-panel" hidden aria-live="polite">
+      <h2 class="plate" data-i18n="plateMonitor">Process monitor</h2>
+      <div class="scanner" aria-hidden="true"><span class="scanner-bar" id="scanner-bar"></span></div>
+      <ol class="phase-list" id="phase-list">
+        <li class="phase"><span class="phase-name" data-i18n="phase1">READING BRIEF</span><span class="phase-state">WAIT</span></li>
+        <li class="phase"><span class="phase-name" data-i18n="phase2">MAPPING AUDIENCE</span><span class="phase-state">WAIT</span></li>
+        <li class="phase"><span class="phase-name" data-i18n="phase3">DRAFTING PILLARS</span><span class="phase-state">WAIT</span></li>
+        <li class="phase"><span class="phase-name" data-i18n="phase4">CALIBRATING TONE</span><span class="phase-state">WAIT</span></li>
+        <li class="phase"><span class="phase-name" data-i18n="phase5">ASSEMBLING WEEK 01</span><span class="phase-state">WAIT</span></li>
+      </ol>
+    </section>
+
+    <!-- ============ OUTPUT ============ -->
+    <section class="machine output-panel" id="output-panel" hidden aria-labelledby="output-label">
+      <div class="output-header">
+        <h2 class="plate" id="output-label"><span data-i18n="outputWord">Output</span> &mdash; <span id="batch-number">Batch #001</span></h2>
+        <p class="output-timestamp" id="output-timestamp"></p>
+      </div>
+
+      <div id="output-body">
+        <!-- Rendered by src/output.js -->
+      </div>
+
+      <div class="output-actions">
+        <button type="button" class="action-button primary" id="copy-button" data-i18n="copyButton">Copy strategy as text</button>
+        <button type="button" class="action-button" id="rerun-button" data-i18n="rerunButton">Run again</button>
+      </div>
+    </section>
+
+    <!-- ============ ERROR ============ -->
+    <section class="machine error-panel" id="error-panel" hidden>
+      <h2 class="plate plate-error" data-i18n="plateFault">Fault</h2>
+      <p class="error-message" id="error-message"></p>
+      <button type="button" class="action-button" id="retry-button" data-i18n="retryButton">Run again</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="serial-plate">CONTENT ENGINE &middot; UNIT 001 &middot; BUILT BY LAURA LYS</p>
+    <p class="footer-line" data-i18n-html="footerLine">CONTENT ENGINE &mdash; an experiment from the lab of Laura Lys &middot; <a href="https://github.com/laulys">github.com/laulys</a></p>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

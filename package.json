@@ -1,0 +1,15 @@
+{
+  "name": "content-engine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI content-strategy generator — one brief in, a full strategy out. Built on Claude.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^7.3.0"
+  }
+}
